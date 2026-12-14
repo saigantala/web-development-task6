@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Weather Dashboard Application with OpenWeatherMap API, 5-day forecast, geolocation, and Local Storage preferences." />
+  <title>SkyPulse | Weather Dashboard Application</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page">
+  <a href="#main-content" class="skip-link">Skip to weather dashboard</a>
+
+  <!-- Header & Controls -->
+  <header class="header">
+    <div class="container header__container">
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">⛅</span>
+        <div>
+          <h1 class="header__title">SkyPulse Weather</h1>
+          <p class="header__subtitle">Real-Time Forecast &amp; Analytics</p>
+        </div>
+      </div>
+
+      <div class="header__controls" role="group" aria-label="Dashboard Preferences">
+        <button
+          type="button"
+          id="geo-btn"
+          class="btn btn--secondary"
+          aria-label="Use my current location"
+          title="Detect current location via Geolocation API"
+        >
+          📍 My Location
+        </button>
+
+        <button
+          type="button"
+          id="unit-toggle"
+          class="btn btn--secondary"
+          aria-label="Toggle temperature unit between Celsius and Fahrenheit"
+        >
+          °C / °F
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn--secondary"
+          aria-label="Toggle light and dark theme"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- Search & Favorites Bar -->
+    <section class="search-panel card" aria-label="City Search and Saved Favorites">
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-form__input-wrap">
+          <label for="city-input" class="visually-hidden">Search city name</label>
+          <input
+            type="search"
+            id="city-input"
+            class="search-form__input"
+            placeholder="Search city (e.g., Visakhapatnam, London, Tokyo)..."
+            autocomplete="off"
+            aria-describedby="search-hint"
+            required
+          />
+          <ul id="suggestions-list" class="suggestions" role="listbox" aria-label="Quick city suggestions" hidden></ul>
+        </div>
+        <button type="submit" class="btn btn--primary" id="search-btn">Search</button>
+      </form>
+      <p id="search-hint" class="search-panel__hint">
+        Tip: Search any global city, save favorites to Local Storage, or switch between Metric (°C) and Imperial (°F).
+      </p>
+
+      <div class="favorites-bar">
+        <span class="favorites-bar__label">Saved Cities:</span>
+        <div id="favorites-list" class="favorites-bar__list" role="list"></div>
+      </div>
+    </section>
+
+    <!-- Status Banner: Loading & Error States -->
+    <div id="loading-indicator" class="status-banner status-banner--loading" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching live meteorological data...</span>
+    </div>
+
+    <div id="error-banner" class="status-banner status-banner--error" role="alert" hidden>
+      <span id="error-message">Unable to fetch weather data.</span>
+      <button type="button" id="retry-btn" class="btn btn--small">Retry</button>
+    </div>
+
+    <!-- Current Weather Section -->
+    <section id="current-weather" class="current-card card" aria-live="polite">
+      <div class="current-card__header">
+        <div>
+          <div class="current-card__title-row">
+            <h2 id="city-name" class="current-card__city">Visakhapatnam, IN</h2>
+            <button
+              type="button"
+              id="fav-toggle-btn"
+              class="fav-btn"
+              aria-label="Save city to favorites"
+              aria-pressed="false"
+              title="Add or remove from saved cities"
+            >
+              ☆ Save
+            </button>
+          </div>
+          <p id="current-date" class="current-card__date">Loading date...</p>
+          <p id="api-mode-badge" class="badge">Live / Demo Ready</p>
+        </div>
+
+        <div class="current-card__temp-group">
+          <span id="weather-icon" class="current-card__icon" aria-hidden="true">☀️</span>
+          <div>
+            <span id="current-temp" class="current-card__temp">--°</span>
+            <p id="weather-desc" class="current-card__desc">--</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-box__label">Feels Like</span>
+          <strong id="feels-like" class="metric-box__value">--°</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-box__label">Humidity</span>
+          <strong id="humidity" class="metric-box__value">--%</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-box__label">Wind Speed</span>
+          <strong id="wind-speed" class="metric-box__value">--</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-box__label">Pressure</span>
+          <strong id="pressure" class="metric-box__value">-- hPa</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Day Forecast Section -->
+    <section class="forecast-section" aria-labelledby="forecast-heading">
+      <div class="forecast-section__header">
+        <h2 id="forecast-heading" class="section-title">5-Day Weather Forecast</h2>
+        <span id="last-updated" class="forecast-section__updated">Updated just now</span>
+      </div>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <p>&copy; 2026 Gantala Yethendra Sai • Week 6: Advanced JavaScript &amp; REST APIs</p>
+      <p>Powered by OpenWeatherMap REST API &amp; Browser Local Storage</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
